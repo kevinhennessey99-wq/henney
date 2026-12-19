@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="Relay keeps your business conversations and automations moving.">
+    <link rel="icon" href="data:,">
+    <title>Relay - AI Automation Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Relay overview" data-go="overview">
+          <span class="brand-mark">r</span>
+          <span>relay<span class="brand-period">.</span></span>
+        </a>
+
+        <p class="side-label">Workspace</p>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" data-view="inbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M4 14h4l2 2h4l2-2h4M8 9h8"/></svg>
+            <span>Inbox</span>
+            <span id="inboxCount" class="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-view="automations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.8 5 13h6l-.5 8.2L19 11h-6z"/></svg>
+            <span>Automations</span>
+          </button>
+          <button class="nav-item" data-view="appointments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>
+            <span>Appointments</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="uptime-card">
+            <span class="live-dot"></span>
+            <div><strong>Always in motion</strong><span>Your workspace is ready</span></div>
+          </div>
+          <div class="workspace-user">
+            <div class="avatar">SB</div>
+            <div class="user-copy"><strong>Sample Business</strong><span>Demo workspace</span></div>
+            <span class="user-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbTitle">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="topbar-status"><span class="live-dot"></span>All systems operational</span>
+            <span class="topbar-avatar" aria-label="Sample Business">SB</span>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow" id="todayLabel">YOUR BUSINESS, IN FLOW</p>
+              <h1 id="pageTitle">Good morning, Sam <span class="heading-wave">✳</span></h1>
+              <p class="page-subtitle" id="pageSubtitle">Here’s what’s happening across your business today.</p>
+            </div>
+            <button id="newAutomation" class="button button-dark">
+              <span class="plus-icon" aria-hidden="true">+</span> New automation
+            </button>
+          </section>
+
+          <section id="overviewView" class="view active" aria-label="Overview">
+            <div class="offer-banner">
+              <div class="offer-icon" aria-hidden="true">✳</div>
+              <div class="offer-copy">
+                <span class="offer-kicker">A little more time for what matters</span>
+                <strong>Let Relay take the first hello.</strong>
+                <span>Answer new inquiries in seconds, even after hours.</span>
+              </div>
+              <div class="offer-price"><strong>$99</strong><span>/ month pilot</span></div>
+              <button id="openLeadForm" class="button button-light">Capture a lead <span aria-hidden="true">↗</span></button>
+            </div>
+
+            <div class="metrics-grid">
+              <article class="metric-card">
+                <div class="metric-top"><span>Inquiries handled</span><span class="metric-icon lavender">↗</span></div>
+                <div class="metric-bottom"><strong id="handledMetric">24</strong><span class="metric-note positive">+18% <span>this week</span></span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span>Average response</span><span class="metric-icon peach">◷</span></div>
+                <div class="metric-bottom"><strong>28<small> sec</small></strong><span class="metric-note">Automatically</span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span>Leads captured</span><span class="metric-icon mint">◎</span></div>
+                <div class="metric-bottom"><strong id="capturedMetric">16</strong><span class="metric-note positive">+6 <span>this week</span></span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span>Appointments booked</span><span class="metric-icon yellow">▦</span></div>
+                <div class="metric-bottom"><strong id="bookedMetric">8</strong><span class="metric-note">This month</span></div>
+              </article>
+            </div>
+
+            <div class="content-grid">
+              <article class="panel activity-feed-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">RECENT ACTIVITY</p><h2>Lead inbox <span id="leadTotal" class="heading-count">0</span></h2></div>
+                  <button class="button button-quiet" data-go="inbox">View inbox <span aria-hidden="true">→</span></button>
+                </div>
+                <div id="recentLeads" class="recent-leads"></div>
+              </article>
+
+              <article class="panel chart-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">A STEADY RHYTHM</p><h2>Automation activity</h2></div>
+                  <span class="chart-period">This week <span aria-hidden="true">⌄</span></span>
+                </div>
+                <div class="chart-summary"><strong id="activityTotal">128</strong><span>tasks completed <span class="positive">+12.8%</span></span></div>
+                <div class="chart" role="img" aria-label="Automation activity over the last seven days">
+                  <div class="chart-column"><span class="chart-bar" style="--bar: 42%"></span><span>M</span></div>
+                  <div class="chart-column"><span class="chart-bar" style="--bar: 61%"></span><span>T</span></div>
+                  <div class="chart-column"><span class="chart-bar" style="--bar: 49%"></span><span>W</span></div>
+                  <div class="chart-column"><span class="chart-bar" style="--bar: 76%"></span><span>T</span></div>
+                  <div class="chart-column"><span class="chart-bar" style="--bar: 58%"></span><span>F</span></div>
+                  <div class="chart-column"><span class="chart-bar active" style="--bar: 88%"></span><span>S</span></div>
+                  <div class="chart-column"><span class="chart-bar" style="--bar: 67%"></span><span>S</span></div>
+                </div>
+              </article>
+            </div>
+
+            <article class="panel automation-summary">
+              <div class="panel-heading">
+                <div><p class="eyebrow">WORKING IN THE BACKGROUND</p><h2>Your automations</h2></div>
+                <button class="button button-quiet" data-go="automations">Manage automations <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="overviewAutomations" class="mini-automation-list"></div>
+            </article>
+          </section>
+
+          <section id="inboxView" class="view" aria-label="Inbox" hidden>
+            <div class="inbox-layout">
+              <article class="panel inbox-list-panel">
+                <div class="panel-heading inbox-title">
+                  <div><p class="eyebrow">NEW &amp; RESPONDING</p><h2>Conversations</h2></div>
+                  <span class="inbox-filter">All leads <span aria-hidden="true">⌄</span></span>
+                </div>
+                <div id="leadList" class="lead-list"></div>
+              </article>
+              <article class="panel conversation-panel">
+                <div id="conversationHeader" class="conversation-header"></div>
+                <div id="messages" class="messages"></div>
+                <form id="replyForm" class="reply-form">
+                  <label class="sr-only" for="replyInput">Write a reply</label>
+                  <input id="replyInput" placeholder="Write a reply..." autocomplete="off" required>
+                  <button type="submit" class="button button-dark">Send <span aria-hidden="true">↗</span></button>
+                </form>
+              </article>
+            </div>
+          </section>
+
+          <section id="automationsView" class="view" aria-label="Automations" hidden>
+            <div class="section-intro">
+              <div><p class="eyebrow">YOUR DIGITAL TEAMMATES</p><h2>Automations</h2><p>Thoughtful little workflows that keep things moving around the clock.</p></div>
+              <button class="button button-dark" data-open-automation><span class="plus-icon" aria-hidden="true">+</span> Create automation</button>
+            </div>
+            <div id="automationGrid" class="automation-grid"></div>
+          </section>
+
+          <section id="appointmentsView" class="view" aria-label="Appointments" hidden>
+            <div class="section-intro">
+              <div><p class="eyebrow">MAKE ROOM FOR GOOD WORK</p><h2>Appointments</h2><p>See what’s on the calendar and make space for the next conversation.</p></div>
+            </div>
+            <div class="appointments-layout">
+              <article class="panel appointments-panel">
+                <div class="panel-heading"><div><p class="eyebrow">COMING UP</p><h2>Upcoming appointments</h2></div><span class="calendar-chip" id="appointmentDateLabel"></span></div>
+                <div id="appointmentList" class="appointment-list"></div>
+              </article>
+              <article class="panel appointment-form-panel">
+                <div class="panel-heading"><div><p class="eyebrow">SAVE A SPOT</p><h2>Add appointment</h2></div></div>
+                <form id="appointmentForm" class="stacked-form">
+                  <label>Customer name<input id="customerName" name="customerName" required placeholder="e.g. Alex Morgan"></label>
+                  <label>Service<input id="serviceName" name="serviceName" required placeholder="e.g. Discovery call"></label>
+                  <label>Date &amp; time<input id="appointmentDate" name="appointmentDate" type="datetime-local" required></label>
+                  <button class="button button-dark" type="submit">Book appointment <span aria-hidden="true">→</span></button>
+                </form>
+              </article>
+            </div>
+          </section>
+          <footer class="page-footer"><span>Made for the work that matters.</span><span><span class="live-dot"></span> Relay is ready when you are</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div id="automationModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading">
+          <div><p class="eyebrow">A HELPFUL HAND, ON REPEAT</p><h2 id="modalTitle">New automation</h2></div>
+          <button id="closeModal" class="icon-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <p class="modal-description">Choose a moment and an action. Relay will take it from there in this demo workspace.</p>
+        <form id="automationForm" class="stacked-form">
+          <label>Name<input id="automationName" name="name" required placeholder="e.g. A warm welcome"></label>
+          <label>When this happens<select id="automationTrigger" name="trigger"><option>New inquiry</option><option>Lead has no reply</option><option>Appointment requested</option><option>Appointment completed</option></select></label>
+          <label>Then do this<select id="automationAction" name="action"><option>Send instant reply</option><option>Request missing details</option><option>Offer appointment times</option><option>Send a friendly follow-up</option></select></label>
+          <button type="submit" class="button button-dark">Create automation <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+    </div>
+
+    <div id="leadModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+        <div class="modal-heading">
+          <div><p class="eyebrow">A NEW HELLO</p><h2 id="leadModalTitle">Capture a lead</h2></div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close dialog">×</button>
+        </div>
+        <p class="modal-description">Add a conversation to your demo inbox and see it show up right away.</p>
+        <form id="leadForm" class="stacked-form">
+          <label>Name<input id="leadName" name="name" required placeholder="e.g. Jordan Lee"></label>
+          <label>Email or phone<input id="leadContact" name="contact" required placeholder="jordan@example.com"></label>
+          <label>What can we help with?<textarea id="leadMessage" name="message" rows="3" required placeholder="Tell us a little about what you need"></textarea></label>
+          <button type="submit" class="button button-dark">Add to inbox <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
