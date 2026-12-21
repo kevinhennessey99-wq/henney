@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Henney — every lead, reply, and job in one place</title>
+<meta name="description" content="Henney is a simple dashboard for small service businesses: one lead inbox, saved reply templates, draft reminders, and a job schedule. $29/month, first month free, no contract. Bundle with JobFlow for $39/month." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eaf7f2;--plain:#fff;--card:#fff;--ink:#0a2a3d;--soft:#3d5a6b;--line:#cfe6de;
+  --teal:#056a6e;--teal2:#00a6a0;--tealwash:#d9f2ec;--coral:#f25c2a;--corald:#c94315;--coralwash:#ffe9df;
+  --yellow:#ffc21c;--yellowwash:#fff3d1;--navy:#0a2a3d;--navycard:#0d3549;--onnavy:#eaf7f2;--onnavysoft:#a8c8c4;
+  --violet:#6c3fd4;--violetwash:#ece3ff;--field:#fff;--shadow:0 18px 40px -18px rgba(10,42,61,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#06202a;--plain:#082733;--card:#0b3040;--ink:#ecf7f3;--soft:#a9c6c6;--line:#17475a;
+  --teal:#2fd3c8;--teal2:#17bdb2;--tealwash:#0d3d47;--coral:#ff7a4d;--corald:#ff9a75;--coralwash:#43302a;
+  --yellowwash:#40381c;--violet:#b79cff;--violetwash:#2d2547;--navy:#04161e;--navycard:#0a2a3d;--field:#082733;--shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.06;letter-spacing:-.01em;margin:0}
+p{margin:0}a{color:var(--teal)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:8px;padding:10px 0}
+.wordmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);text-decoration:none;padding:6px 2px;display:inline-flex;align-items:center;gap:3px}
+.wordmark .dot{width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:inset -2px -2px 0 rgba(255,255,255,.55)}
+.nav-links{display:none;margin-left:auto;gap:4px}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:999px}
+.nav-links a:hover{background:var(--tealwash)}
+@media(min-width:760px){.nav-links{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:1rem;line-height:1.2;padding:14px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;text-align:center;min-height:48px;transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--corald)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-sm{padding:10px 18px;font-size:.95rem;min-height:42px;margin-left:auto}
+@media(min-width:760px){.btn-sm{margin-left:8px}}
+.hero{padding:56px 0 34px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:420px;height:420px;background:var(--yellow);opacity:.28;top:-220px;right:-120px}
+.hero::after{width:300px;height:300px;background:var(--teal2);opacity:.18;bottom:-180px;left:-100px}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--teal2)}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:20px 0 18px;max-width:13ch}
+h1 .hl{color:var(--coral)}
+.lede{font-size:1.18rem;color:var(--soft);max-width:62ch}
+.lede strong{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.micro{font-size:.92rem;color:var(--soft);font-weight:600}
+section{padding:58px 0}
+.sec-head{max-width:720px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;margin-bottom:12px}
+.sec-head p{color:var(--soft);font-size:1.05rem}
+/* dashboard preview */
+.dash{background:var(--navy);border-radius:26px;padding:14px;box-shadow:var(--shadow);color:var(--onnavy)}
+.dash-top{display:flex;align-items:center;gap:8px;padding:6px 8px 14px}
+.dash-top i{width:12px;height:12px;border-radius:50%}
+.dash-top .t1{background:var(--coral)}.dash-top .t2{background:var(--yellow)}.dash-top .t3{background:var(--teal2)}
+.dash-top span{margin-left:8px;font-weight:700;font-size:.9rem;color:var(--onnavysoft)}
+.dash-top .ex{margin-left:auto;font-size:.78rem;font-weight:700;background:var(--navycard);padding:5px 10px;border-radius:999px;color:var(--onnavysoft)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:700;font-size:.92rem;padding:10px 16px;min-height:42px;border-radius:999px;border:1.5px solid transparent;background:var(--navycard);color:var(--onnavysoft);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--yellow);color:#0a2a3d}
+.panel{background:var(--plain);color:var(--ink);border-radius:18px;padding:20px;min-height:340px}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.3rem;margin-bottom:4px}
+.panel .sub{color:var(--soft);font-size:.95rem;margin-bottom:18px}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:700px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+.stat{border-radius:14px;padding:14px}
+.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;display:block;line-height:1}
+.stat span{font-size:.84rem;font-weight:700;color:var(--soft)}
+.s-coral{background:var(--coralwash)}.s-teal{background:var(--tealwash)}.s-yellow{background:var(--yellowwash)}.s-violet{background:var(--violetwash)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque",sans-serif;color:#0a2a3d}
+.row .who{font-weight:700}
+.row .what{color:var(--soft);font-size:.93rem}
+.row .when{margin-left:auto;text-align:right;font-size:.82rem;color:var(--soft);font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.tag-new{background:var(--coral);color:#fff}.tag-wait{background:var(--yellow);color:#0a2a3d}.tag-done{background:var(--tealwash);color:var(--teal)}.tag-v{background:var(--violetwash);color:var(--violet)}
+.draft{background:var(--tealwash);border-radius:14px;padding:16px;margin-top:6px}
+.draft p{font-size:.97rem}
+.draft .lbl{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.rule{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.rule:first-of-type{border-top:0}
+.switch{margin-left:auto;width:46px;height:26px;flex:0 0 46px;border-radius:999px;background:var(--teal2);position:relative}
+.switch::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;right:3px}
+.switch.off{background:var(--line)}.switch.off::after{right:auto;left:3px}
+.daygroup{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:16px 0 2px}
+.daygroup:first-of-type{margin-top:0}
+.daygroup.hot{color:var(--corald)}
+/* features */
+.feat{display:grid;gap:0}
+.feat-item{display:grid;gap:8px;padding:26px 0;border-top:2px solid var(--line)}
+@media(min-width:800px){.feat-item{grid-template-columns:64px 1fr 1.2fr;gap:24px;align-items:start}}
+.fnum{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;color:#0a2a3d}
+.feat-item h3{font-size:1.45rem}
+.feat-item p{color:var(--soft)}
+.feat-item p strong{color:var(--ink)}
+.callout{background:var(--navy);color:var(--onnavy);border-radius:26px;padding:36px 28px;display:grid;gap:18px}
+@media(min-width:800px){.callout{grid-template-columns:1.2fr 1fr;align-items:center;padding:44px}}
+.callout h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.callout h2 .y{color:var(--yellow)}
+.callout p{color:var(--onnavysoft)}
+.callout ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.callout li{background:var(--navycard);border-radius:14px;padding:14px 16px;font-size:.97rem}
+.callout li b{color:var(--yellow)}
+/* steps */
+.steps{display:grid;gap:14px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:24px}
+.step .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.6rem;line-height:1;margin-bottom:12px}
+.step h3{font-size:1.25rem;margin-bottom:8px}
+.step p{color:var(--soft);font-size:.98rem}
+/* pricing */
+.plans{display:grid;gap:16px;align-items:stretch}
+@media(min-width:900px){.plans{grid-template-columns:1fr 1.12fr 1fr}}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.plan.best{border-color:var(--coral);box-shadow:var(--shadow);position:relative}
+.badge{position:absolute;top:-14px;left:24px;background:var(--coral);color:#fff;font-size:.8rem;font-weight:800;padding:6px 14px;border-radius:999px}
+.plan h3{font-size:1.4rem}
+.plan .for{color:var(--soft);font-size:.95rem;margin:6px 0 18px;min-height:44px}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:3rem;line-height:1}
+.price small{font-size:1rem;font-weight:700;color:var(--soft)}
+.free{font-weight:800;color:var(--teal);margin:8px 0 18px}
+.plan ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:10px;font-size:.97rem}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:var(--tealwash);color:var(--teal);font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.plan .btn{margin-top:auto;width:100%}
+.save{font-size:.88rem;font-weight:700;color:var(--corald)}
+/* new / faq / signup */
+.newbox{background:var(--yellowwash);border-radius:24px;padding:30px;display:grid;gap:12px}
+.newbox h2{font-size:1.9rem}
+.newbox p{color:var(--soft);max-width:70ch}
+.newbox p strong{color:var(--ink)}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;padding:14px 0;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem;color:var(--coral);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:18px;max-width:72ch}
+.signup{background:var(--navy);border-radius:26px;padding:32px 24px;color:var(--onnavy)}
+@media(min-width:900px){.signup{padding:48px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px}}
+.signup h2{font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:14px}
+.signup h2 .y{color:var(--yellow)}
+.signup .intro p{color:var(--onnavysoft);margin-bottom:14px}
+.signup .intro a{color:var(--yellow);font-weight:700}
+form{display:grid;gap:14px;margin-top:24px}
+@media(min-width:900px){form{margin-top:0}}
+.grid2{display:grid;gap:14px}
+@media(min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:700}
+input,select,textarea{font:inherit;font-size:1rem;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);width:100%;min-height:48px}
+textarea{min-height:76px;resize:vertical}
+.plans-pick{display:flex;flex-wrap:wrap;gap:8px}
+.plans-pick button{font:inherit;font-weight:700;font-size:.92rem;padding:10px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--navycard);background:var(--navycard);color:var(--onnavysoft);cursor:pointer}
+.plans-pick button[aria-pressed="true"]{background:var(--yellow);color:#0a2a3d;border-color:var(--yellow)}
+#status{font-size:.92rem;color:var(--yellow);font-weight:600;min-height:1.4em}
+footer{padding:36px 0 48px;color:var(--soft);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{font-weight:700;padding:6px 0}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="wordmark" href="#top">henney<span class="dot"></span></a>
+  <nav class="nav-links" aria-label="Page sections">
+    <a href="#preview">See it</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-coral btn-sm" href="#signup">First month free</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <span class="pill"><i></i> Built for cleaners &amp; small service businesses</span>
+  <h1>Never lose a job to a <span class="hl">slow reply</span> again.</h1>
+  <p class="lede">Henney puts <strong>every lead, saved reply, reminder, and job</strong> in one simple dashboard. When someone asks for a cleaning, you see it, answer in seconds with words you already wrote, and get it on the schedule — instead of finding the text three days later.</p>
+  <div class="cta-row">
+    <a class="btn btn-coral" href="#signup">Start my free month</a>
+    <a class="btn btn-ghost" href="#preview">Look inside Henney ↓</a>
+  </div>
+  <p class="micro">$29/month after your free month · No contract · Cancel anytime · Set up personally by Kevin</p>
+</div></div>
+
+<section id="preview" style="padding-top:20px"><div class="wrap">
+  <div class="dash">
+    <div class="dash-top"><i class="t1"></i><i class="t2"></i><i class="t3"></i><span>henney — your business</span><span class="ex">Example dashboard</span></div>
+    <div class="tabs" role="tablist" aria-label="Dashboard screens">
+      <button role="tab" aria-selected="true" data-panel="p-overview">Overview</button>
+      <button role="tab" aria-selected="false" data-panel="p-inbox">Inbox</button>
+      <button role="tab" aria-selected="false" data-panel="p-templates">Templates</button>
+      <button role="tab" aria-selected="false" data-panel="p-rules">Automation</button>
+      <button role="tab" aria-selected="false" data-panel="p-schedule">Schedule</button>
+    </div>
+
+    <div class="panel" id="p-overview" role="tabpanel">
+      <h3>Good morning. Here's what needs you.</h3>
+      <p class="sub">Open Henney and the day sorts itself out — what's new, what's waiting, what's on today.</p>
+      <div class="stat-row">
+        <div class="stat s-coral"><b>3</b><span>New leads</span></div>
+        <div class="stat s-yellow"><b>2</b><span>Waiting on a reply</span></div>
+        <div class="stat s-teal"><b>4</b><span>Jobs today</span></div>
+        <div class="stat s-violet"><b>5</b><span>Drafts ready to send</span></div>
+      </div>
+      <div class="row"><div class="avatar" style="background:var(--yellow)">M</div><div><div class="who">Maya R. <span class="tag tag-new">New lead</span></div><div class="what">Deep clean, 3 bed / 2 bath — asked for a price this morning</div></div><div class="when">8:12 AM</div></div>
+      <div class="row"><div class="avatar" style="background:var(--teal2)">D</div><div><div class="who">Derek T. <span class="tag tag-wait">Follow up</span></div><div class="what">Got his quote Tuesday, hasn't booked yet — draft nudge is ready</div></div><div class="when">2 days</div></div>
+      <div class="row"><div class="avatar" style="background:#c9b8ff">S</div><div><div class="who">Sandra L.</div><div class="what">Recurring clean tomorrow at 9 AM — reminder draft prepared</div></div><div class="when">Tomorrow</div></div>
+    </div>
+
+    <div class="panel" id="p-inbox" role="tabpanel" hidden>
+      <h3>One inbox for every lead</h3>
+      <p class="sub">Calls, texts, emails, and form requests stop living in five different apps.</p>
+      <div class="row"><div class="avatar" style="background:var(--yellow)">M</div><div><div class="who">Maya R. <span class="tag tag-new">New</span></div><div class="what">Quote form · Deep clean · Phenix City · “How soon could you come?”</div></div><div class="when">8:12 AM</div></div>
+      <div class="row"><div class="avatar" style="background:#ffb59a">J</div><div><div class="who">Jordan P. <span class="tag tag-new">New</span></div><div class="what">Text · Move-out clean · Columbus · “Need it done by Friday”</div></div><div class="when">7:48 AM</div></div>
+      <div class="row"><div class="avatar" style="background:var(--teal2)">D</div><div><div class="who">Derek T. <span class="tag tag-wait">Quoted</span></div><div class="what">Email · Biweekly clean · Smiths Station · Quote sent Tuesday</div></div><div class="when">Tue</div></div>
+      <div class="row"><div class="avatar" style="background:#c9b8ff">A</div><div><div class="who">Angela W. <span class="tag tag-done">Booked</span></div><div class="what">Phone call · Standard clean · Booked for Thursday 10 AM</div></div><div class="when">Mon</div></div>
+      <p class="sub" style="margin:16px 0 0">Every lead keeps its status — new, quoted, booked, done — so nobody falls through the cracks.</p>
+    </div>
+
+    <div class="panel" id="p-templates" role="tabpanel" hidden>
+      <h3>Answer in seconds, in your own words</h3>
+      <p class="sub">Save the replies you type over and over. Tap one, tweak it, send it.</p>
+      <div class="draft"><div class="lbl">Template · First reply to a new lead</div><p>“Hi Maya, thanks for reaching out! A deep clean for a 3 bed / 2 bath usually runs $260–$300 and takes about 4 hours. I have Thursday or Friday morning open — would either work for you?”</p></div>
+      <div class="row"><div><div class="who">Quote follow-up</div><div class="what">A polite nudge for people who got a price but never booked</div></div><span class="tag tag-v" style="margin-left:auto">Saved</span></div>
+      <div class="row"><div><div class="who">Tomorrow's reminder</div><div class="what">“Just confirming your clean tomorrow at 9 — anything you'd like me to focus on?”</div></div><span class="tag tag-v" style="margin-left:auto">Saved</span></div>
+      <div class="row"><div><div class="who">Thank-you &amp; review ask</div><div class="what">Sent after the job, while the house still smells amazing</div></div><span class="tag tag-v" style="margin-left:auto">Saved</span></div>
+    </div>
+
+    <div class="panel" id="p-rules" role="tabpanel" hidden>
+      <h3>Automation that prepares — you approve</h3>
+      <p class="sub">Rules write the drafts for you. Nothing ever sends itself.</p>
+      <div class="rule"><div><div class="who">New lead comes in</div><div class="what">Prepare a first-reply draft from your template, right away</div></div><div class="switch" aria-hidden="true"></div></div>
+      <div class="rule"><div><div class="who">Quote sits for 2 days</div><div class="what">Draft a friendly follow-up so the job doesn't go cold</div></div><div class="switch" aria-hidden="true"></div></div>
+      <div class="rule"><div><div class="who">Job is tomorrow</div><div class="what">Draft the confirmation reminder the evening before</div></div><div class="switch" aria-hidden="true"></div></div>
+      <div class="rule"><div><div class="who">Job marked done</div><div class="what">Draft a thank-you and review request</div></div><div class="switch off" aria-hidden="true"></div></div>
+      <div class="draft" style="margin-top:16px"><div class="lbl">Draft ready · You tap send</div><p>“Hi Derek, just checking in on the biweekly clean quote from Tuesday. Happy to answer questions, or I can hold a spot next week if you'd like.”</p></div>
+    </div>
+
+    <div class="panel" id="p-schedule" role="tabpanel" hidden>
+      <h3>Your jobs, in the order they matter</h3>
+      <p class="sub">Past due first, then today, tomorrow, and what's coming up.</p>
+      <p class="daygroup hot">Past due</p>
+      <div class="row"><div class="avatar" style="background:#ffb59a">R</div><div><div class="who">Renee C. — standard clean</div><div class="what">Was yesterday · Needs rescheduling</div></div><div class="when">Yesterday</div></div>
+      <p class="daygroup">Today</p>
+      <div class="row"><div class="avatar" style="background:var(--teal2)">S</div><div><div class="who">Sandra L. — recurring clean</div><div class="what">9:00 AM · Phenix City · Focus: kitchen &amp; bathrooms</div></div><div class="when">9:00 AM</div></div>
+      <div class="row"><div class="avatar" style="background:var(--yellow)">B</div><div><div class="who">Brian K. — deep clean</div><div class="what">1:30 PM · Columbus · Pet home, gate code in notes</div></div><div class="when">1:30 PM</div></div>
+      <p class="daygroup">Tomorrow &amp; upcoming</p>
+      <div class="row"><div class="avatar" style="background:#c9b8ff">A</div><div><div class="who">Angela W. — standard clean</div><div class="what">Thursday 10:00 AM · Reminder draft will be ready Wednesday evening</div></div><div class="when">Thu</div></div>
+    </div>
+  </div>
+  <p class="micro" style="margin-top:14px;text-align:center">Tap through the screens — the names above are examples, but the dashboard is real and working.</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head"><h2>Everything between “someone asked” and “job done”</h2><p>Henney isn't a giant software suite you'll never learn. It's the five things a small service business actually needs every day.</p></div>
+  <div class="feat">
+    <div class="feat-item"><div class="fnum" style="background:var(--yellow)">1</div><h3>Lead inbox</h3><p>Calls, texts, emails, and form requests land in <strong>one list with a status on every person</strong> — new, quoted, booked, done. The lead you forgot to call back is usually the job someone else got.</p></div>
+    <div class="feat-item"><div class="fnum" style="background:#ffb59a">2</div><h3>Saved reply templates</h3><p>You already know what to say — you've typed it two hundred times. Save your first replies, quotes, reminders, and thank-yous once, then <strong>answer from the driveway in seconds</strong>.</p></div>
+    <div class="feat-item"><div class="fnum" style="background:#8fe3dc">3</div><h3>Automation rules</h3><p>Tell Henney when to prepare what: a first reply for new leads, a nudge when a quote sits, a reminder the night before a job. <strong>Henney writes the draft; you read it and send it.</strong></p></div>
+    <div class="feat-item"><div class="fnum" style="background:#c9b8ff">4</div><h3>Job schedule</h3><p>Past due, today, tomorrow, upcoming — in that order, with addresses and notes attached. <strong>No more double-booked Saturdays</strong> or “wait, was that this week?”</p></div>
+    <div class="feat-item"><div class="fnum" style="background:#ffd166">5</div><h3>Morning overview</h3><p>One screen that answers “what needs me right now?” New leads, people waiting, today's jobs, drafts ready to go. <strong>Two minutes with your coffee</strong> and the business side is handled.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="callout">
+    <div><h2>Drafts, not robots. <span class="y">You always hit send.</span></h2><p style="margin-top:14px">Your customers chose you because you're a person, not a franchise call center. Henney never messages anyone on its own — it just makes sure the right words are ready before you need them.</p></div>
+    <ul>
+      <li><b>Henney does:</b> watches for new leads, aging quotes, and tomorrow's jobs, then prepares the draft.</li>
+      <li><b>You do:</b> read it, change anything you want, and send it yourself.</li>
+      <li><b>Nobody gets:</b> a weird auto-text at 2 AM with your name on it.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head"><h2>Up and running without a setup project</h2><p>No onboarding calls, no migrating spreadsheets, no “implementation specialist.” Kevin sets it up with you.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n" style="color:var(--coral)">1</div><h3>Tell Kevin about your business</h3><p>Send your business name, city, services, and the replies you send most. Five minutes by email — the form below starts it for you.</p></div>
+    <div class="step"><div class="n" style="color:var(--teal2)">2</div><h3>Your dashboard arrives set up</h3><p>Templates in your words, rules switched on, schedule ready. If you took the bundle, your JobFlow quote page comes with your rates already in it.</p></div>
+    <div class="step"><div class="n" style="color:var(--violet)">3</div><h3>Work leads from one place</h3><p>New leads come in, drafts wait for your tap, jobs stay in order. Your first month is free, so you'll know if it earns its keep before you pay a dime.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Simple pricing, first month free</h2><p>Henney on its own, JobFlow on its own, or both together for less. No contract on any of it — if it doesn't pay for itself, walk away.</p></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>JobFlow</h3><p class="for">The instant-quote page that brings leads in.</p>
+      <div class="price">$19<small>/month</small></div><p class="free">First month free</p>
+      <ul>
+        <li>Your own quote page with your rates</li>
+        <li>Customers get a real price in about a minute</li>
+        <li>Full price breakdown, no sticker shock</li>
+        <li>Booking requests land in your email</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://muse.ai/s/jobflow-xbj6xxrhxr9mgxl/ugUqLZhuBfiU6dyyH0Cq7DmKkQUTgGi2hJjTpQvmrAw" target="_blank" rel="noopener">Try the live JobFlow page ↗</a>
+    </div>
+    <div class="plan best">
+      <span class="badge">Best value — save $9/mo</span>
+      <h3>JobFlow + Henney bundle</h3><p class="for">JobFlow prices the job. Henney makes sure you win it and show up organized.</p>
+      <div class="price">$39<small>/month total</small></div><p class="free">First month free · <span class="save">$48 of tools for $39</span></p>
+      <ul>
+        <li>Everything in JobFlow and Henney</li>
+        <li>One simple workflow: quote → inbox → reply → schedule</li>
+        <li>Reply templates and reminder drafts ready to send</li>
+        <li>One setup, one bill, one person to call</li>
+      </ul>
+      <a class="btn btn-coral" href="#signup" data-plan="Bundle — JobFlow + Henney ($39/month)">Start the bundle free</a>
+    </div>
+    <div class="plan">
+      <h3>Henney</h3><p class="for">The dashboard that keeps leads and jobs from slipping.</p>
+      <div class="price">$29<small>/month</small></div><p class="free">First month free</p>
+      <ul>
+        <li>Lead inbox for calls, texts, emails &amp; forms</li>
+        <li>Saved reply templates in your words</li>
+        <li>Automation rules that prepare drafts</li>
+        <li>Job schedule and morning overview</li>
+      </ul>
+      <a class="btn btn-ghost" href="#signup" data-plan="Henney ($29/month)">Start Henney free</a>
+    </div>
+  </div>
+  <p class="micro" style="margin-top:16px">One saved job a month covers any of these several times over. That's the whole pitch.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="newbox">
+    <h2>Straight talk: Henney is brand new</h2>
+    <p>There are no fake testimonials on this page and no made-up “10,000 businesses trust us” numbers, because Henney just launched. It's built by <strong>Kevin Hennessey in Fort Mitchell, Alabama</strong> — a contractor who got tired of watching good small businesses lose work to missed texts and slow replies.</p>
+    <p>Being early has a real upside: <strong>Kevin sets your dashboard up personally</strong>, your feedback actually changes the product, and your first month is free while you decide. If Henney doesn't help you win or keep jobs, don't pay for month two.</p>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Questions, answered plainly</h2></div>
+  <details><summary>Does Henney send messages to my customers by itself?</summary><p>No — and that's on purpose. Henney prepares drafts from your templates, but nothing goes out until you read it and send it yourself. Your customers always hear from you, never from a robot wearing your name.</p></details>
+  <details><summary>I'm not tech-savvy. Is this going to be a headache?</summary><p>Henney was built for people who run a business from their phone between jobs. If you can read a text and tap a button, you can run Henney. Kevin also does the setup with you, so there's no blank software to figure out alone.</p></details>
+  <details><summary>What's the difference between Henney and JobFlow?</summary><p>JobFlow is the page your customers see: they answer a few questions and get an instant quote with your rates, then send a booking request. Henney is the dashboard only you see: the inbox, templates, reminder drafts, and schedule behind the scenes. They work fine alone and better together, which is why the bundle exists.</p></details>
+  <details><summary>Do I have to sign a contract or pay setup fees?</summary><p>No contract, no setup fee, no credit card games. Your first month is free, then it's $29/month for Henney, $19/month for JobFlow, or $39/month for both. Cancel anytime with an email.</p></details>
+  <details><summary>I clean houses — is Henney only for cleaners?</summary><p>Cleaners are who it's built for first, because that's who Kevin's talking to right now. But any small service business that lives on leads, quotes, and a schedule — lawn care, handyman work, detailing — can use the same dashboard. Mention your trade in the signup email and Kevin will tailor the templates.</p></details>
+  <details><summary>What happens after I send the signup email?</summary><p>Kevin replies personally, confirms your services and rates, and sets up your dashboard with your templates. You're not entering a sales funnel — there's no team, no call center, just the person who built it.</p></details>
+</div></section>
+
+<section id="signup" style="padding-top:0"><div class="wrap">
+  <div class="signup">
+    <div class="intro">
+      <h2>Your first month is <span class="y">free.</span> Let's set you up.</h2>
+      <p>Fill this in and it opens a ready-to-send email to Kevin — no account to create, no card to enter. He'll reply and build your dashboard around your business.</p>
+      <p>Prefer to just write it yourself? Email <a href="mailto:hennesseysolution334@gmail.com">hennesseysolution334@gmail.com</a> with your business name and city.</p>
+      <p>Want to see the quote page first? <a href="https://muse.ai/s/jobflow-xbj6xxrhxr9mgxl/ugUqLZhuBfiU6dyyH0Cq7DmKkQUTgGi2hJjTpQvmrAw" target="_blank" rel="noopener">Try JobFlow live ↗</a></p>
+    </div>
+    <form id="signup-form">
+      <div>
+        <label style="margin-bottom:8px">Which plan?</label>
+        <div class="plans-pick" id="plan-pick">
+          <button type="button" aria-pressed="true" data-plan="Bundle — JobFlow + Henney ($39/month)">Bundle $39</button>
+          <button type="button" aria-pressed="false" data-plan="Henney ($29/month)">Henney $29</button>
+          <button type="button" aria-pressed="false" data-plan="JobFlow ($19/month)">JobFlow $19</button>
+          <button type="button" aria-pressed="false" data-plan="Not sure yet — help me pick">Not sure</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <label>Business name<input id="f-biz" autocomplete="organization" placeholder="e.g. Sunny Side Cleaning Co." /></label>
+        <label>Your name<input id="f-name" autocomplete="name" placeholder="First and last" /></label>
+      </div>
+      <div class="grid2">
+        <label>City you serve<input id="f-city" autocomplete="address-level2" placeholder="e.g. Phenix City, AL" /></label>
+        <label>Phone<input id="f-phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" /></label>
+      </div>
+      <label>What services do you offer?<textarea id="f-services" placeholder="e.g. Standard, deep, and move-out cleans. Biweekly recurring. Pet homes welcome."></textarea></label>
+      <button class="btn btn-coral" type="submit" style="width:100%">Email Kevin — start my free month</button>
+      <button class="btn btn-ghost" type="button" id="copy-btn" style="width:100%">No email app? Copy my details instead</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><strong>henney</strong> · Built by Kevin Hennessey, Fort Mitchell, Alabama</span>
+  <a href="https://muse.ai/s/jobflow-xbj6xxrhxr9mgxl/ugUqLZhuBfiU6dyyH0Cq7DmKkQUTgGi2hJjTpQvmrAw" target="_blank" rel="noopener">JobFlow live demo</a>
+  <a href="mailto:hennesseysolution334@gmail.com">hennesseysolution334@gmail.com</a>
+  <span>$29/mo · First month free · No contract</span>
+</div></footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){p.hidden=true});
+      document.getElementById(t.dataset.panel).hidden=false;
+    });
+  });
+
+  var plan='Bundle — JobFlow + Henney ($39/month)';
+  var pick=document.querySelectorAll('#plan-pick button');
+  function setPlan(p){
+    plan=p;
+    pick.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.plan===p ? 'true':'false')});
+  }
+  pick.forEach(function(b){b.addEventListener('click',function(){setPlan(b.dataset.plan)})});
+  document.querySelectorAll('a[data-plan]').forEach(function(a){
+    a.addEventListener('click',function(){setPlan(a.dataset.plan)});
+  });
+
+  function val(id){return document.getElementById(id).value.trim()}
+  function body(){
+    return [
+      "Hi Kevin, I'd like to start my free month.",
+      "",
+      "Plan: "+plan,
+      "Business name: "+(val('f-biz')||''),
+      "My name: "+(val('f-name')||''),
+      "City I serve: "+(val('f-city')||''),
+      "Phone: "+(val('f-phone')||''),
+      "Services: "+(val('f-services')||''),
+      "",
+      "Thanks!"
+    ].join("\n");
+  }
+  document.getElementById('signup-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var biz=val('f-biz');
+    var subject="Henney free month"+(biz?" — "+biz:"");
+    var a=document.createElement('a');
+    a.href="mailto:hennesseysolution334@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body());
+    document.body.appendChild(a); a.click(); a.remove();
+    document.getElementById('status').textContent="Your email app should open with everything filled in — just hit send.";
+  });
+  document.getElementById('copy-btn').addEventListener('click',function(){
+    var text="To: hennesseysolution334@gmail.com\nSubject: Henney free month"+(val('f-biz')?" — "+val('f-biz'):"")+"\n\n"+body();
+    var s=document.getElementById('status');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){s.textContent="Copied. Paste it into any email to hennesseysolution334@gmail.com."},
+      function(){s.textContent="Couldn't copy automatically — email hennesseysolution334@gmail.com with your business name and city."});
+    } else {
+      s.textContent="Email hennesseysolution334@gmail.com with your business name and city.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
