@@ -1,5 +1,11 @@
-# Relay dashboard
+# Henney
 
-A responsive, front-end-only demo of an AI automation dashboard. Open `index.html` directly or serve this directory with any static file server.
+AI automation dashboard for a small local service business — finished Dec 21, 2026 as a real, saved dashboard (Muse space "henney").
 
-The inbox, replies, automations, and appointments are interactive and saved in the current browser's local storage. Data is sample/demo data: there is no server, shared workspace, real messaging, calendar integration, or background automation engine. A production service that runs continuously would need a backend, integrations, and deployment.
+- Overview: what needs attention now
+- Inbox: calls/texts/emails/form leads with search and filters
+- Reply templates with local-service starters
+- Automation rules that prepare draft replies (nothing sends itself)
+- Job schedule grouped by past due / today / tomorrow / coming up
+
+The live app runs as a Muse fullstack space with saved data, so it cannot be exported to a single HTML file. This repo keeps the original front-end demo (index.html/app.js/styles.css) plus this record of the finished version.
